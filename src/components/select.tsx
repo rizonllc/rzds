@@ -16,7 +16,11 @@ import { tv } from "../lib";
 import { Label, RequiredMark } from "./field";
 import { DropdownPopover, ListBox, ListBoxItem, ListBoxSection } from "./list-box";
 
-const field = tv({ base: "group flex flex-col gap-1.5" });
+const field = tv({
+  base: "group flex min-w-0 max-w-full flex-col gap-1.5",
+  variants: { fullWidth: { true: "w-full", false: "w-fit" } },
+  defaultVariants: { fullWidth: false },
+});
 
 const trigger = tv({
   base: "outline-0 inline-flex h-12 w-full cursor-pointer items-center justify-between gap-2 rounded-2xl bg-field px-4 text-base text-foreground transition-colors hover:bg-field/70 pressed:bg-field/60 focus-visible:ring-2 focus-visible:ring-primary group-data-[invalid]:ring-2 group-data-[invalid]:ring-danger disabled:cursor-default disabled:opacity-50",
@@ -28,6 +32,7 @@ export interface SelectProps<T extends object>
   description?: string;
   errorMessage?: string | ((validation: ValidationResult) => string);
   items?: Iterable<T>;
+  fullWidth?: boolean;
   children: ReactNode | ((item: T) => ReactNode);
 }
 
@@ -36,13 +41,14 @@ export const Select = <T extends object>({
   description,
   errorMessage,
   items,
+  fullWidth,
   children,
   className,
   ...props
 }: SelectProps<T>) => <AriaSelect
       {...props}
       className={composeRenderProps(className, (className) =>
-        field({ className }),
+        field({ fullWidth, className }),
       )}
     >
       {label && (
@@ -61,7 +67,13 @@ export const Select = <T extends object>({
         </Text>
       )}
       <FieldError className="text-sm text-danger">{errorMessage}</FieldError>
-      <DropdownPopover className="w-(--trigger-width)">
+      <DropdownPopover
+        className={
+          fullWidth
+            ? "w-(--trigger-width)"
+            : "w-max min-w-(--trigger-width) max-w-[calc(100vw-2rem)]"
+        }
+      >
         <ListBox items={items} variant="plain">
           {children}
         </ListBox>

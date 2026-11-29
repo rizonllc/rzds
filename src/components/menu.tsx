@@ -46,11 +46,13 @@ const menuItem = tv({
 
 export interface MenuProps<T> extends AriaMenuProps<T> {
   inline?: boolean;
+  fullWidth?: boolean;
   popoverProps?: Omit<PopoverProps, "children">;
 }
 
 export const Menu = <T extends object>({
   inline,
+  fullWidth,
   popoverProps,
   className,
   ...props
@@ -66,7 +68,16 @@ export const Menu = <T extends object>({
 
   if (inline) return list;
 
-  return <DropdownPopover {...popoverProps}>{list}</DropdownPopover>;
+  return (
+    <DropdownPopover
+      {...popoverProps}
+      className={composeRenderProps(popoverProps?.className, (className) =>
+        fullWidth ? `w-(--trigger-width) ${className ?? ""}` : (className ?? ""),
+      )}
+    >
+      {list}
+    </DropdownPopover>
+  );
 };
 
 export interface MenuItemProps extends Omit<AriaMenuItemProps, "children"> {
