@@ -1,0 +1,36 @@
+{
+  "name": "@rizonllc/rzds",
+  "version": "0.1.0",
+  "description": "Rizon design system: React Aria components styled with Tailwind",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/rizonllc/rzds.git"
+  },
+  "exports": {
+    "./lib": "./src/lib.ts",
+    "./*": "./src/components/*.tsx"
+  },
+  "files": ["src"],
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "lucide-react": "^1.61.0",
+    "react-aria-components": "^1.22.1",
+    "tailwind-merge": "^3.7.0",
+    "tailwind-variants": "^3.3.1"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "6"
+  }
+}
