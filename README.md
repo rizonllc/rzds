@@ -17,16 +17,29 @@ import { focusRing, tv } from "@rizonllc/rzds/lib";
 
 Each component is exported by file name from `src/components`.
 
-## Requirements
+## Theme
 
-- React 19, with a bundler that compiles TypeScript from `node_modules` (Vite and Astro do).
-- Tailwind v4, with the package added as a source so its classes are generated:
+`theme.css` holds the shared design tokens (colours, radius, fonts, dark mode), the React Aria Tailwind plugin and the animations the components use. It also registers the components as a Tailwind source, so no `@source` line is needed. Import it after Tailwind in your global stylesheet:
 
 ```css
-@source "../node_modules/@rizonllc/rzds/src";
+@import "tailwindcss";
+@import "@rizonllc/rzds/theme.css";
 ```
 
-- The theme tokens the components use (`primary`, `muted`, and so on) defined in the consuming project.
+Project-specific styles go after it. Override a token by redefining it after the import:
+
+```css
+:root {
+  --primary: #0057ff;
+}
+```
+
+Load the Geist fonts (`@fontsource-variable/geist` and `@fontsource-variable/geist-mono`) in the project; the theme refers to them by family name.
+
+## Requirements
+
+- React 19 and Tailwind v4.
+- A bundler that compiles TypeScript from `node_modules` (Vite and Astro do).
 
 ## Develop
 
