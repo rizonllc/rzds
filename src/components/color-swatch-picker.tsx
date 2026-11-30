@@ -30,7 +30,9 @@ export const ColorSwatchPicker = ({
 }: ColorSwatchPickerProps) => (
   <AriaColorSwatchPicker
     {...props}
-    className={composeRenderProps(className, (className) => picker({ className }))}
+    className={composeRenderProps(className, (className) =>
+      picker({ className }),
+    )}
   />
 );
 

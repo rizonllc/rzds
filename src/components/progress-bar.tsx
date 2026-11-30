@@ -11,8 +11,10 @@ import { tv } from "../lib";
 
 const progressBar = tv({ base: "flex w-full flex-col gap-2" });
 
-export interface ProgressBarProps
-  extends Omit<AriaProgressBarProps, "children"> {
+export interface ProgressBarProps extends Omit<
+  AriaProgressBarProps,
+  "children"
+> {
   label?: ReactNode;
   showValue?: boolean;
 }

@@ -44,11 +44,21 @@ export const ToastRegion = ({
     queue={queue}
     {...props}
     className={composeRenderProps(className, (className) =>
-      ["fixed right-4 bottom-4 z-50 flex flex-col gap-2 outline-none", className].filter(Boolean).join(" "),
+      [
+        "fixed right-4 bottom-4 z-50 flex flex-col gap-2 outline-none",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" "),
     )}
   >
     {({ toast: t }) => (
-      <AriaToast toast={t} className={focusRing({ className: toast({ variant: t.content.variant }) })}>
+      <AriaToast
+        toast={t}
+        className={focusRing({
+          className: toast({ variant: t.content.variant }),
+        })}
+      >
         <ToastContent className="flex min-w-0 flex-1 flex-col gap-0.5">
           <Text slot="title" className="text-sm font-semibold">
             {t.content.title}

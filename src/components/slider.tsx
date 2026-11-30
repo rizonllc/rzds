@@ -28,10 +28,21 @@ export interface SliderProps extends Omit<AriaSliderProps<number>, "children"> {
   formatValue?: (value: number) => string;
 }
 
-export const Slider = ({ label, description, name, formatValue = String, className, ...props }: SliderProps) => (
+export const Slider = ({
+  label,
+  description,
+  name,
+  formatValue = String,
+  className,
+  ...props
+}: SliderProps) => (
   <AriaSlider
     {...props}
-    className={composeRenderProps(className, (className) => `flex flex-col gap-2 data-[disabled]:opacity-50 ${className ?? ""}`)}
+    className={composeRenderProps(
+      className,
+      (className) =>
+        `flex flex-col gap-2 data-[disabled]:opacity-50 ${className ?? ""}`,
+    )}
   >
     <div className="flex items-baseline justify-between gap-4">
       {label && <Label>{label}</Label>}
@@ -58,7 +69,9 @@ export const Slider = ({ label, description, name, formatValue = String, classNa
                   ? "absolute bottom-0 left-1/2 w-2 -translate-x-1/2 rounded-full bg-primary"
                   : "absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-primary"
               }
-              style={vertical ? { height: `${percent}%` } : { width: `${percent}%` }}
+              style={
+                vertical ? { height: `${percent}%` } : { width: `${percent}%` }
+              }
             />
             <SliderThumb
               name={name}
@@ -70,6 +83,8 @@ export const Slider = ({ label, description, name, formatValue = String, classNa
         );
       }}
     </SliderTrack>
-    {description && <p className="text-sm text-muted-foreground">{description}</p>}
+    {description && (
+      <p className="text-sm text-muted-foreground">{description}</p>
+    )}
   </AriaSlider>
 );

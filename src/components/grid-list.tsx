@@ -32,15 +32,19 @@ const gridListItem = tv({
 export const GridList = <T extends object>({
   className,
   ...props
-}: AriaGridListProps<T>) => <AriaGridList
-      {...props}
-      className={composeRenderProps(className, (className, renderProps) =>
-        gridList({ ...renderProps, className }),
-      )}
-    />;
+}: AriaGridListProps<T>) => (
+  <AriaGridList
+    {...props}
+    className={composeRenderProps(className, (className, renderProps) =>
+      gridList({ ...renderProps, className }),
+    )}
+  />
+);
 
-export interface GridListItemProps
-  extends Omit<AriaGridListItemProps, "children"> {
+export interface GridListItemProps extends Omit<
+  AriaGridListItemProps,
+  "children"
+> {
   children: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
@@ -55,44 +59,60 @@ export const GridListItem = ({
   className,
   textValue,
   ...props
-}: GridListItemProps) => <AriaGridListItem
-      {...props}
-      textValue={textValue ?? (typeof children === "string" ? children : undefined)}
-      className={composeRenderProps(className, (className, renderProps) =>
-        gridListItem({ ...renderProps, className }),
-      )}
-    >
-      {({ selectionMode, selectionBehavior }) => (
-        <>
-          {selectionMode !== "none" && selectionBehavior === "toggle" && (
-            <Checkbox slot="selection" className="group flex shrink-0 outline-0">
-              {({ isSelected, isFocusVisible }) => (
-                <span
-                  className={`flex size-5 items-center justify-center rounded-md border-2 transition-colors ${
-                    isSelected
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-foreground/30 bg-field"
-                  } ${isFocusVisible ? "outline-2 outline-offset-2 outline-ring" : ""}`}
-                >
-                  {isSelected && <Check aria-hidden className="size-3.5" strokeWidth={3} />}
-                </span>
-              )}
-            </Checkbox>
-          )}
-          {icon && (
-            <span aria-hidden className="shrink-0 text-muted-foreground [&_svg]:size-5">
-              {icon}
-            </span>
-          )}
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate font-medium">{children}</span>
-            {description && (
-              <Text slot="description" className="truncate text-xs text-muted-foreground">
-                {description}
-              </Text>
+}: GridListItemProps) => (
+  <AriaGridListItem
+    {...props}
+    textValue={
+      textValue ?? (typeof children === "string" ? children : undefined)
+    }
+    className={composeRenderProps(className, (className, renderProps) =>
+      gridListItem({ ...renderProps, className }),
+    )}
+  >
+    {({ selectionMode, selectionBehavior }) => (
+      <>
+        {selectionMode !== "none" && selectionBehavior === "toggle" && (
+          <Checkbox slot="selection" className="group flex shrink-0 outline-0">
+            {({ isSelected, isFocusVisible }) => (
+              <span
+                className={`flex size-5 items-center justify-center rounded-md border-2 transition-colors ${
+                  isSelected
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-foreground/30 bg-field"
+                } ${isFocusVisible ? "outline-2 outline-offset-2 outline-ring" : ""}`}
+              >
+                {isSelected && (
+                  <Check aria-hidden className="size-3.5" strokeWidth={3} />
+                )}
+              </span>
             )}
+          </Checkbox>
+        )}
+        {icon && (
+          <span
+            aria-hidden
+            className="shrink-0 text-muted-foreground [&_svg]:size-5"
+          >
+            {icon}
           </span>
-          {trailing && <span className="shrink-0 text-xs text-muted-foreground">{trailing}</span>}
-        </>
-      )}
-    </AriaGridListItem>;
+        )}
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate font-medium">{children}</span>
+          {description && (
+            <Text
+              slot="description"
+              className="truncate text-xs text-muted-foreground"
+            >
+              {description}
+            </Text>
+          )}
+        </span>
+        {trailing && (
+          <span className="shrink-0 text-xs text-muted-foreground">
+            {trailing}
+          </span>
+        )}
+      </>
+    )}
+  </AriaGridListItem>
+);

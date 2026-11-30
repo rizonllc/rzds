@@ -17,7 +17,13 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "children"> {
   showArrow?: boolean;
 }
 
-export const Popover = ({ className, children, showArrow, offset = 8, ...props }: PopoverProps) => (
+export const Popover = ({
+  className,
+  children,
+  showArrow,
+  offset = 8,
+  ...props
+}: PopoverProps) => (
   <AriaPopover
     offset={offset}
     {...props}

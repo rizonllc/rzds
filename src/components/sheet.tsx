@@ -30,8 +30,15 @@ export interface SheetProps extends Omit<SheetOverlayProps, "children"> {
   sheetClassName?: string;
 }
 
-export const Sheet = ({ children, className, sheetClassName, position = "right", ...props }: SheetProps) => {
-  const resolved = position === "start" ? "left" : position === "end" ? "right" : position;
+export const Sheet = ({
+  children,
+  className,
+  sheetClassName,
+  position = "right",
+  ...props
+}: SheetProps) => {
+  const resolved =
+    position === "start" ? "left" : position === "end" ? "right" : position;
   return (
     <SheetOverlay position={position} className={className} {...props}>
       <SheetBackdrop className="bg-black/40 backdrop-blur-sm" />

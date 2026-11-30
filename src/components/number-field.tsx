@@ -10,7 +10,13 @@ import {
 } from "react-aria-components";
 import { Minus, Plus } from "lucide-react";
 import { tv } from "../lib";
-import { Description, FieldError, fieldStyles, Label, RequiredMark } from "./field";
+import {
+  Description,
+  FieldError,
+  fieldStyles,
+  Label,
+  RequiredMark,
+} from "./field";
 
 const stepper =
   "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-0 hover:bg-foreground/8 pressed:bg-foreground/12 focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-40";
@@ -31,10 +37,20 @@ export interface NumberFieldProps extends AriaNumberFieldProps {
   suffix?: string;
 }
 
-export const NumberField = ({ label, description, errorMessage, prefix, suffix, className, ...props }: NumberFieldProps) => (
+export const NumberField = ({
+  label,
+  description,
+  errorMessage,
+  prefix,
+  suffix,
+  className,
+  ...props
+}: NumberFieldProps) => (
   <AriaNumberField
     {...props}
-    className={composeRenderProps(className, (className) => fieldStyles({ className }))}
+    className={composeRenderProps(className, (className) =>
+      fieldStyles({ className }),
+    )}
   >
     {({ isInvalid, isDisabled }) => (
       <>

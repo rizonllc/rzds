@@ -43,21 +43,23 @@ const segment = tv({
 export const DateInput = ({
   className,
   ...props
-}: Omit<AriaDateInputProps, "children">) => <AriaDateInput
-      {...props}
-      className={composeRenderProps(className, (className, renderProps) =>
-        dateInput({ ...renderProps, className }),
-      )}
-    >
-      {(s) => (
-        <DateSegment
-          segment={s}
-          className={({ isFocused, isPlaceholder, isDisabled }) =>
-            segment({ isFocused, isPlaceholder, isDisabled })
-          }
-        />
-      )}
-    </AriaDateInput>;
+}: Omit<AriaDateInputProps, "children">) => (
+  <AriaDateInput
+    {...props}
+    className={composeRenderProps(className, (className, renderProps) =>
+      dateInput({ ...renderProps, className }),
+    )}
+  >
+    {(s) => (
+      <DateSegment
+        segment={s}
+        className={({ isFocused, isPlaceholder, isDisabled }) =>
+          segment({ isFocused, isPlaceholder, isDisabled })
+        }
+      />
+    )}
+  </AriaDateInput>
+);
 
 export const FieldLabel = ({
   children,
@@ -65,10 +67,12 @@ export const FieldLabel = ({
 }: {
   children: ReactNode;
   isRequired?: boolean;
-}) => <Label>
-      {children}
-      {isRequired && <RequiredMark />}
-    </Label>;
+}) => (
+  <Label>
+    {children}
+    {isRequired && <RequiredMark />}
+  </Label>
+);
 
 export const FieldHelp = ({
   description,
@@ -76,17 +80,21 @@ export const FieldHelp = ({
 }: {
   description?: ReactNode;
   errorMessage?: string | ((validation: ValidationResult) => string);
-}) => <>
-      {description && (
-        <Text slot="description" className="text-sm text-muted-foreground">
-          {description}
-        </Text>
-      )}
-      <FieldError className="text-sm text-danger">{errorMessage}</FieldError>
-    </>;
+}) => (
+  <>
+    {description && (
+      <Text slot="description" className="text-sm text-muted-foreground">
+        {description}
+      </Text>
+    )}
+    <FieldError className="text-sm text-danger">{errorMessage}</FieldError>
+  </>
+);
 
-export interface DateFieldProps<T extends DateValue>
-  extends Omit<AriaDateFieldProps<T>, "children"> {
+export interface DateFieldProps<T extends DateValue> extends Omit<
+  AriaDateFieldProps<T>,
+  "children"
+> {
   label?: string;
   description?: ReactNode;
   errorMessage?: string | ((validation: ValidationResult) => string);
@@ -98,17 +106,23 @@ export const DateField = <T extends DateValue>({
   errorMessage,
   className,
   ...props
-}: DateFieldProps<T>) => <AriaDateField
-      {...props}
-      className={composeRenderProps(className, (className) => field({ className }))}
-    >
-      {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
-      <DateInput />
-      <FieldHelp description={description} errorMessage={errorMessage} />
-    </AriaDateField>;
+}: DateFieldProps<T>) => (
+  <AriaDateField
+    {...props}
+    className={composeRenderProps(className, (className) =>
+      field({ className }),
+    )}
+  >
+    {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
+    <DateInput />
+    <FieldHelp description={description} errorMessage={errorMessage} />
+  </AriaDateField>
+);
 
-export interface TimeFieldProps<T extends TimeValue>
-  extends Omit<AriaTimeFieldProps<T>, "children"> {
+export interface TimeFieldProps<T extends TimeValue> extends Omit<
+  AriaTimeFieldProps<T>,
+  "children"
+> {
   label?: string;
   description?: ReactNode;
   errorMessage?: string | ((validation: ValidationResult) => string);
@@ -120,11 +134,15 @@ export const TimeField = <T extends TimeValue>({
   errorMessage,
   className,
   ...props
-}: TimeFieldProps<T>) => <AriaTimeField
-      {...props}
-      className={composeRenderProps(className, (className) => field({ className }))}
-    >
-      {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
-      <DateInput />
-      <FieldHelp description={description} errorMessage={errorMessage} />
-    </AriaTimeField>;
+}: TimeFieldProps<T>) => (
+  <AriaTimeField
+    {...props}
+    className={composeRenderProps(className, (className) =>
+      field({ className }),
+    )}
+  >
+    {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
+    <DateInput />
+    <FieldHelp description={description} errorMessage={errorMessage} />
+  </AriaTimeField>
+);

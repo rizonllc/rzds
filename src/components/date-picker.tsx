@@ -34,8 +34,10 @@ export const pickerGroup = tv({
 export const pickerPopover =
   "transition-[opacity,scale] duration-150 ease-out entering:scale-95 entering:opacity-0 exiting:scale-95 exiting:opacity-0 motion-reduce:transition-none z-50 rounded-2xl bg-background p-4 text-foreground shadow-xl";
 
-export interface DatePickerProps<T extends DateValue>
-  extends Omit<AriaDatePickerProps<T>, "children"> {
+export interface DatePickerProps<T extends DateValue> extends Omit<
+  AriaDatePickerProps<T>,
+  "children"
+> {
   label?: string;
   description?: ReactNode;
   errorMessage?: string | ((validation: ValidationResult) => string);
@@ -47,21 +49,27 @@ export const DatePicker = <T extends DateValue>({
   errorMessage,
   className,
   ...props
-}: DatePickerProps<T>) => <AriaDatePicker
-      {...props}
-      className={composeRenderProps(className, (className) => field({ className }))}
-    >
-      {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
-      <Group className={(renderProps) => pickerGroup(renderProps)}>
-        <DateInput className="h-full flex-1 bg-transparent ring-0 focus-within:ring-0" />
-        <Button className={({ isFocusVisible }) => pickerButton({ isFocusVisible })}>
-          <CalendarDays aria-hidden className="size-4" />
-        </Button>
-      </Group>
-      <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover className={pickerPopover}>
-        <Dialog className="outline-0">
-          <Calendar />
-        </Dialog>
-      </Popover>
-    </AriaDatePicker>;
+}: DatePickerProps<T>) => (
+  <AriaDatePicker
+    {...props}
+    className={composeRenderProps(className, (className) =>
+      field({ className }),
+    )}
+  >
+    {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
+    <Group className={(renderProps) => pickerGroup(renderProps)}>
+      <DateInput className="h-full flex-1 bg-transparent ring-0 focus-within:ring-0" />
+      <Button
+        className={({ isFocusVisible }) => pickerButton({ isFocusVisible })}
+      >
+        <CalendarDays aria-hidden className="size-4" />
+      </Button>
+    </Group>
+    <FieldHelp description={description} errorMessage={errorMessage} />
+    <Popover className={pickerPopover}>
+      <Dialog className="outline-0">
+        <Calendar />
+      </Dialog>
+    </Popover>
+  </AriaDatePicker>
+);

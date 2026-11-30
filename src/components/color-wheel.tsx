@@ -14,8 +14,10 @@ const wheel = tv({
   variants: { isDisabled: { true: "opacity-50 grayscale" } },
 });
 
-export interface ColorWheelProps
-  extends Omit<AriaColorWheelProps, "children" | "outerRadius" | "innerRadius"> {
+export interface ColorWheelProps extends Omit<
+  AriaColorWheelProps,
+  "children" | "outerRadius" | "innerRadius"
+> {
   size?: number;
   thickness?: number;
 }

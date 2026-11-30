@@ -26,16 +26,28 @@ export interface SearchFieldProps extends AriaSearchFieldProps {
   errorMessage?: string;
 }
 
-export const SearchField = ({ label, description, placeholder = "Search", errorMessage, className, ...props }: SearchFieldProps) => (
+export const SearchField = ({
+  label,
+  description,
+  placeholder = "Search",
+  errorMessage,
+  className,
+  ...props
+}: SearchFieldProps) => (
   <AriaSearchField
     {...props}
-    className={composeRenderProps(className, (className) => fieldStyles({ className }))}
+    className={composeRenderProps(className, (className) =>
+      fieldStyles({ className }),
+    )}
   >
     {({ isEmpty, isInvalid, isDisabled }) => (
       <>
         {label && <Label>{label}</Label>}
         <div className={group({ isInvalid, isDisabled })}>
-          <Search aria-hidden className="pointer-events-none ml-4 size-4 shrink-0 text-muted-foreground" />
+          <Search
+            aria-hidden
+            className="pointer-events-none ml-4 size-4 shrink-0 text-muted-foreground"
+          />
           <Input
             placeholder={placeholder}
             className="h-full min-w-0 flex-1 bg-transparent px-3 caret-primary outline-0 placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"

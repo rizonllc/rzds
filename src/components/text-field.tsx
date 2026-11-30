@@ -9,7 +9,14 @@ import {
   type ValidationResult,
 } from "react-aria-components";
 import { tv } from "../lib";
-import { Description, FieldError, fieldStyles, inputStyles, Label, RequiredMark } from "./field";
+import {
+  Description,
+  FieldError,
+  fieldStyles,
+  inputStyles,
+  Label,
+  RequiredMark,
+} from "./field";
 
 const input = tv({
   extend: inputStyles,
@@ -28,10 +35,21 @@ export interface TextFieldProps extends AriaTextFieldProps {
   errorMessage?: string | ((validation: ValidationResult) => string);
 }
 
-export const TextField = ({ label, description, placeholder, multiline, rows, errorMessage, className, ...props }: TextFieldProps) => (
+export const TextField = ({
+  label,
+  description,
+  placeholder,
+  multiline,
+  rows,
+  errorMessage,
+  className,
+  ...props
+}: TextFieldProps) => (
   <AriaTextField
     {...props}
-    className={composeRenderProps(className, (className) => fieldStyles({ className }))}
+    className={composeRenderProps(className, (className) =>
+      fieldStyles({ className }),
+    )}
   >
     {({ isInvalid }) => (
       <>
@@ -42,7 +60,11 @@ export const TextField = ({ label, description, placeholder, multiline, rows, er
           </Label>
         )}
         {multiline ? (
-          <TextArea placeholder={placeholder} rows={rows} className={input({ isInvalid, multiline })} />
+          <TextArea
+            placeholder={placeholder}
+            rows={rows}
+            className={input({ isInvalid, multiline })}
+          />
         ) : (
           <Input placeholder={placeholder} className={input({ isInvalid })} />
         )}

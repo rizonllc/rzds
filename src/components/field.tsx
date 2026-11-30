@@ -1,6 +1,14 @@
 "use client";
 
-import { FieldError as AriaFieldError, Label as AriaLabel, Text, composeRenderProps, type FieldErrorProps, type LabelProps, type TextProps } from "react-aria-components";
+import {
+  FieldError as AriaFieldError,
+  Label as AriaLabel,
+  Text,
+  composeRenderProps,
+  type FieldErrorProps,
+  type LabelProps,
+  type TextProps,
+} from "react-aria-components";
 import { tv } from "../lib";
 
 export const fieldStyles = tv({ base: "flex flex-col gap-1.5" });
@@ -12,14 +20,28 @@ export const inputStyles = tv({
   },
 });
 
-export const Label = ({ className, ...props }: LabelProps) => <AriaLabel {...props} className={`text-sm font-medium ${className ?? ""}`} />;
+export const Label = ({ className, ...props }: LabelProps) => (
+  <AriaLabel {...props} className={`text-sm font-medium ${className ?? ""}`} />
+);
 
-export const Description = ({ className, ...props }: Omit<TextProps, "slot">) => <Text {...props} slot="description" className={`text-sm text-muted-foreground ${className ?? ""}`} />;
+export const Description = ({
+  className,
+  ...props
+}: Omit<TextProps, "slot">) => (
+  <Text
+    {...props}
+    slot="description"
+    className={`text-sm text-muted-foreground ${className ?? ""}`}
+  />
+);
 
 export const FieldError = ({ className, ...props }: FieldErrorProps) => (
   <AriaFieldError
     {...props}
-    className={composeRenderProps(className, (className) => `text-sm text-danger ${className ?? ""}`)}
+    className={composeRenderProps(
+      className,
+      (className) => `text-sm text-danger ${className ?? ""}`,
+    )}
   />
 );
 

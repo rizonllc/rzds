@@ -17,8 +17,10 @@ const searchField = tv({
   base: "group relative flex h-12 items-center rounded-2xl bg-field transition-shadow hover:bg-field/70 focus-within:ring-2 focus-within:ring-primary",
 });
 
-export interface AutocompleteProps<T extends object = object>
-  extends Omit<AriaAutocompleteProps<T>, "children"> {
+export interface AutocompleteProps<T extends object = object> extends Omit<
+  AriaAutocompleteProps<T>,
+  "children"
+> {
   label: string;
   placeholder?: string;
   className?: string;
@@ -39,7 +41,10 @@ export const Autocomplete = <T extends object = object>({
     <AriaAutocomplete {...props} filter={filter ?? contains}>
       <div className={tv({ base: "flex flex-col gap-2" })({ className })}>
         <SearchField aria-label={label} className={searchField()}>
-          <Search aria-hidden className="pointer-events-none absolute left-4 size-4 text-muted-foreground" />
+          <Search
+            aria-hidden
+            className="pointer-events-none absolute left-4 size-4 text-muted-foreground"
+          />
           <Input
             placeholder={placeholder}
             className="h-full w-full min-w-0 bg-transparent pr-10 pl-11 text-base caret-primary outline-0 placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"

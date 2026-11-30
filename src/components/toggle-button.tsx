@@ -32,8 +32,7 @@ export const toggleButton = tv({
 export type ToggleButtonVariantProps = VariantProps<typeof toggleButton>;
 
 export interface ToggleButtonProps
-  extends AriaToggleButtonProps,
-    ToggleButtonVariantProps {}
+  extends AriaToggleButtonProps, ToggleButtonVariantProps {}
 
 export const ToggleButton = ({
   variant,

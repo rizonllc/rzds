@@ -59,15 +59,19 @@ export const ListBox = <T extends object>({
   variant,
   className,
   ...props
-}: ListBoxProps<T>) => <AriaListBox
-      {...props}
-      className={composeRenderProps(className, (className, renderProps) =>
-        listBox({ ...renderProps, variant, className }),
-      )}
-    />;
+}: ListBoxProps<T>) => (
+  <AriaListBox
+    {...props}
+    className={composeRenderProps(className, (className, renderProps) =>
+      listBox({ ...renderProps, variant, className }),
+    )}
+  />
+);
 
-export interface ListBoxItemProps
-  extends Omit<AriaListBoxItemProps, "children"> {
+export interface ListBoxItemProps extends Omit<
+  AriaListBoxItemProps,
+  "children"
+> {
   children: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
@@ -80,37 +84,51 @@ export const ListBoxItem = ({
   className,
   textValue,
   ...props
-}: ListBoxItemProps) => <AriaListBoxItem
-      {...props}
-      textValue={textValue ?? (typeof children === "string" ? children : undefined)}
-      className={composeRenderProps(className, (className, renderProps) =>
-        listBoxItem({ ...renderProps, className }),
-      )}
-    >
-      {({ isSelected }) => (
-        <>
-          {icon && (
-            <span aria-hidden className="shrink-0 text-muted-foreground [&_svg]:size-4">
-              {icon}
-            </span>
-          )}
-          <span className="flex min-w-0 flex-1 flex-col">
-            <Text slot="label" className="truncate font-medium">
-              {children}
-            </Text>
-            {description && (
-              <Text slot="description" className="truncate text-xs text-muted-foreground">
-                {description}
-              </Text>
-            )}
+}: ListBoxItemProps) => (
+  <AriaListBoxItem
+    {...props}
+    textValue={
+      textValue ?? (typeof children === "string" ? children : undefined)
+    }
+    className={composeRenderProps(className, (className, renderProps) =>
+      listBoxItem({ ...renderProps, className }),
+    )}
+  >
+    {({ isSelected }) => (
+      <>
+        {icon && (
+          <span
+            aria-hidden
+            className="shrink-0 text-muted-foreground [&_svg]:size-4"
+          >
+            {icon}
           </span>
-          {isSelected && <Check aria-hidden className="size-4 shrink-0 text-primary" />}
-        </>
-      )}
-    </AriaListBoxItem>;
+        )}
+        <span className="flex min-w-0 flex-1 flex-col">
+          <Text slot="label" className="truncate font-medium">
+            {children}
+          </Text>
+          {description && (
+            <Text
+              slot="description"
+              className="truncate text-xs text-muted-foreground"
+            >
+              {description}
+            </Text>
+          )}
+        </span>
+        {isSelected && (
+          <Check aria-hidden className="size-4 shrink-0 text-primary" />
+        )}
+      </>
+    )}
+  </AriaListBoxItem>
+);
 
-export interface ListBoxSectionProps<T>
-  extends Omit<AriaListBoxSectionProps<T>, "children"> {
+export interface ListBoxSectionProps<T> extends Omit<
+  AriaListBoxSectionProps<T>,
+  "children"
+> {
   title?: ReactNode;
   children?: ReactNode;
 }
@@ -120,18 +138,24 @@ export const ListBoxSection = <T extends object>({
   children,
   className,
   ...props
-}: ListBoxSectionProps<T>) => <AriaListBoxSection
-      {...props}
-      className={section({ className: typeof className === "string" ? className : undefined })}
-    >
-      {title && <Header className={sectionHeader()}>{title}</Header>}
-      {children}
-    </AriaListBoxSection>;
+}: ListBoxSectionProps<T>) => (
+  <AriaListBoxSection
+    {...props}
+    className={section({
+      className: typeof className === "string" ? className : undefined,
+    })}
+  >
+    {title && <Header className={sectionHeader()}>{title}</Header>}
+    {children}
+  </AriaListBoxSection>
+);
 
-export const DropdownPopover = ({ className, ...props }: PopoverProps) => <Popover
-      offset={8}
-      {...props}
-      className={composeRenderProps(className, (className) =>
-        popover({ className }),
-      )}
-    />;
+export const DropdownPopover = ({ className, ...props }: PopoverProps) => (
+  <Popover
+    offset={8}
+    {...props}
+    className={composeRenderProps(className, (className) =>
+      popover({ className }),
+    )}
+  />
+);

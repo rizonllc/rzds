@@ -72,7 +72,9 @@ export const Menu = <T extends object>({
     <DropdownPopover
       {...popoverProps}
       className={composeRenderProps(popoverProps?.className, (className) =>
-        fullWidth ? `w-(--trigger-width) ${className ?? ""}` : (className ?? ""),
+        fullWidth
+          ? `w-(--trigger-width) ${className ?? ""}`
+          : (className ?? ""),
       )}
     >
       {list}
@@ -95,38 +97,54 @@ export const MenuItem = ({
   className,
   textValue,
   ...props
-}: MenuItemProps) => <AriaMenuItem
-      {...props}
-      textValue={textValue ?? (typeof children === "string" ? children : undefined)}
-      className={composeRenderProps(className, (className, renderProps) =>
-        menuItem({ ...renderProps, variant, className }),
-      )}
-    >
-      {({ isSelected, selectionMode, hasSubmenu }) => (
-        <>
-          {selectionMode !== "none" && (
-            <span className="flex size-4 shrink-0 items-center justify-center">
-              {isSelected && <Check aria-hidden className="size-4 text-primary" />}
-            </span>
-          )}
-          {icon && (
-            <span aria-hidden className="shrink-0 text-muted-foreground [&_svg]:size-4">
-              {icon}
-            </span>
-          )}
-          <span className="min-w-0 flex-1 truncate">{children}</span>
-          {shortcut && (
-            <Keyboard className="text-xs text-muted-foreground">{shortcut}</Keyboard>
-          )}
-          {hasSubmenu && (
-            <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-          )}
-        </>
-      )}
-    </AriaMenuItem>;
+}: MenuItemProps) => (
+  <AriaMenuItem
+    {...props}
+    textValue={
+      textValue ?? (typeof children === "string" ? children : undefined)
+    }
+    className={composeRenderProps(className, (className, renderProps) =>
+      menuItem({ ...renderProps, variant, className }),
+    )}
+  >
+    {({ isSelected, selectionMode, hasSubmenu }) => (
+      <>
+        {selectionMode !== "none" && (
+          <span className="flex size-4 shrink-0 items-center justify-center">
+            {isSelected && (
+              <Check aria-hidden className="size-4 text-primary" />
+            )}
+          </span>
+        )}
+        {icon && (
+          <span
+            aria-hidden
+            className="shrink-0 text-muted-foreground [&_svg]:size-4"
+          >
+            {icon}
+          </span>
+        )}
+        <span className="min-w-0 flex-1 truncate">{children}</span>
+        {shortcut && (
+          <Keyboard className="text-xs text-muted-foreground">
+            {shortcut}
+          </Keyboard>
+        )}
+        {hasSubmenu && (
+          <ChevronRight
+            aria-hidden
+            className="size-4 shrink-0 text-muted-foreground"
+          />
+        )}
+      </>
+    )}
+  </AriaMenuItem>
+);
 
-export interface MenuSectionProps<T>
-  extends Omit<AriaMenuSectionProps<T>, "children"> {
+export interface MenuSectionProps<T> extends Omit<
+  AriaMenuSectionProps<T>,
+  "children"
+> {
   title?: ReactNode;
   children?: ReactNode;
 }
@@ -136,21 +154,25 @@ export const MenuSection = <T extends object>({
   children,
   className,
   ...props
-}: MenuSectionProps<T>) => <AriaMenuSection
-      {...props}
-      className={tv({ base: "flex flex-col gap-0.5" })({
-        className: typeof className === "string" ? className : undefined,
-      })}
-    >
-      {title && (
-        <Header className="px-3 pt-2 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          {title}
-        </Header>
-      )}
-      {children}
-    </AriaMenuSection>;
+}: MenuSectionProps<T>) => (
+  <AriaMenuSection
+    {...props}
+    className={tv({ base: "flex flex-col gap-0.5" })({
+      className: typeof className === "string" ? className : undefined,
+    })}
+  >
+    {title && (
+      <Header className="px-3 pt-2 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        {title}
+      </Header>
+    )}
+    {children}
+  </AriaMenuSection>
+);
 
-export const MenuSeparator = ({ className, ...props }: SeparatorProps) => <Separator
-      {...props}
-      className={tv({ base: "mx-3 my-1 h-px bg-foreground/10" })({ className })}
-    />;
+export const MenuSeparator = ({ className, ...props }: SeparatorProps) => (
+  <Separator
+    {...props}
+    className={tv({ base: "mx-3 my-1 h-px bg-foreground/10" })({ className })}
+  />
+);

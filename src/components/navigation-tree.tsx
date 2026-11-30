@@ -22,7 +22,9 @@ const item = tv({
   extend: focusRing,
   base: "group flex cursor-default items-center rounded-xl px-2 py-1.5 text-sm text-muted-foreground outline-offset-0 hover:bg-foreground/8 pressed:bg-foreground/12 hover:text-foreground",
   variants: {
-    isCurrent: { true: "bg-primary/10 font-medium text-primary hover:bg-primary/10 hover:text-primary" },
+    isCurrent: {
+      true: "bg-primary/10 font-medium text-primary hover:bg-primary/10 hover:text-primary",
+    },
     isCurrentAncestor: { true: "text-foreground" },
   },
 });
@@ -39,8 +41,10 @@ export const NavigationTree = <T extends object>({
   />
 );
 
-export interface NavigationTreeNodeProps
-  extends Omit<NavigationTreeItemProps, "children"> {
+export interface NavigationTreeNodeProps extends Omit<
+  NavigationTreeItemProps,
+  "children"
+> {
   title: ReactNode;
   icon?: ReactNode;
   children?: ReactNode;

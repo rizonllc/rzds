@@ -21,7 +21,9 @@ import {
 } from "react-aria-components";
 import { focusRing, tv } from "../lib";
 
-const calendar = tv({ base: "flex w-fit max-w-full flex-col gap-3 text-foreground" });
+const calendar = tv({
+  base: "flex w-fit max-w-full flex-col gap-3 text-foreground",
+});
 
 const navButton = tv({
   extend: focusRing,
@@ -45,53 +47,74 @@ const cell = tv({
   },
   compoundVariants: [
     { isSelected: true, isToday: true, className: "text-primary-foreground" },
-    { isUnavailable: true, isSelected: true, className: "bg-danger text-danger-foreground" },
+    {
+      isUnavailable: true,
+      isSelected: true,
+      className: "bg-danger text-danger-foreground",
+    },
   ],
 });
 
-const CalendarHeader = () => <header className="flex items-center justify-between gap-2">
-      <Button slot="previous" className={({ isFocusVisible }) => navButton({ isFocusVisible })}>
-        <ChevronLeft aria-hidden className="size-4" />
-      </Button>
-      <Heading className="text-sm font-semibold" />
-      <Button slot="next" className={({ isFocusVisible }) => navButton({ isFocusVisible })}>
-        <ChevronRight aria-hidden className="size-4" />
-      </Button>
-    </header>;
+const CalendarHeader = () => (
+  <header className="flex items-center justify-between gap-2">
+    <Button
+      slot="previous"
+      className={({ isFocusVisible }) => navButton({ isFocusVisible })}
+    >
+      <ChevronLeft aria-hidden className="size-4" />
+    </Button>
+    <Heading className="text-sm font-semibold" />
+    <Button
+      slot="next"
+      className={({ isFocusVisible }) => navButton({ isFocusVisible })}
+    >
+      <ChevronRight aria-hidden className="size-4" />
+    </Button>
+  </header>
+);
 
-export const CalendarCell = ({ className, ...props }: CalendarCellProps) => <AriaCalendarCell
-      {...props}
-      className={composeRenderProps(className, (className, renderProps) =>
-        cell({
-          isHovered: renderProps.isHovered && !renderProps.isSelected,
-          isPressed: renderProps.isPressed && !renderProps.isSelected,
-          isSelected: renderProps.isSelected && !renderProps.isSelectionStart && !renderProps.isSelectionEnd,
-          isOutsideMonth: renderProps.isOutsideMonth,
-          isDisabled: renderProps.isDisabled,
-          isUnavailable: renderProps.isUnavailable,
-          isToday: renderProps.isToday,
-          isInvalid: renderProps.isInvalid && renderProps.isSelected,
-          isFocusVisible: renderProps.isFocusVisible,
-          className,
-        }),
+export const CalendarCell = ({ className, ...props }: CalendarCellProps) => (
+  <AriaCalendarCell
+    {...props}
+    className={composeRenderProps(className, (className, renderProps) =>
+      cell({
+        isHovered: renderProps.isHovered && !renderProps.isSelected,
+        isPressed: renderProps.isPressed && !renderProps.isSelected,
+        isSelected:
+          renderProps.isSelected &&
+          !renderProps.isSelectionStart &&
+          !renderProps.isSelectionEnd,
+        isOutsideMonth: renderProps.isOutsideMonth,
+        isDisabled: renderProps.isDisabled,
+        isUnavailable: renderProps.isUnavailable,
+        isToday: renderProps.isToday,
+        isInvalid: renderProps.isInvalid && renderProps.isSelected,
+        isFocusVisible: renderProps.isFocusVisible,
+        className,
+      }),
+    )}
+  />
+);
+
+const CalendarBody = () => (
+  <CalendarGrid className="border-separate border-spacing-y-1">
+    <CalendarGridHeader>
+      {(day) => (
+        <CalendarHeaderCell className="size-10 text-xs font-medium text-muted-foreground">
+          {day}
+        </CalendarHeaderCell>
       )}
-    />;
+    </CalendarGridHeader>
+    <CalendarGridBody>
+      {(date) => <CalendarCell date={date} />}
+    </CalendarGridBody>
+  </CalendarGrid>
+);
 
-const CalendarBody = () => <CalendarGrid className="border-separate border-spacing-y-1">
-      <CalendarGridHeader>
-        {(day) => (
-          <CalendarHeaderCell className="size-10 text-xs font-medium text-muted-foreground">
-            {day}
-          </CalendarHeaderCell>
-        )}
-      </CalendarGridHeader>
-      <CalendarGridBody>
-        {(date) => <CalendarCell date={date} />}
-      </CalendarGridBody>
-    </CalendarGrid>;
-
-export interface CalendarProps<T extends DateValue>
-  extends Omit<AriaCalendarProps<T>, "children"> {
+export interface CalendarProps<T extends DateValue> extends Omit<
+  AriaCalendarProps<T>,
+  "children"
+> {
   description?: ReactNode;
   errorMessage?: ReactNode;
 }
@@ -101,24 +124,30 @@ export const Calendar = <T extends DateValue>({
   description,
   errorMessage,
   ...props
-}: CalendarProps<T>) => <AriaCalendar
-      {...props}
-      className={composeRenderProps(className, (className) => calendar({ className }))}
-    >
-      <CalendarHeader />
-      <CalendarBody />
-      {description && (
-        <p className="text-sm text-muted-foreground">{description}</p>
-      )}
-      {errorMessage && (
-        <Text slot="errorMessage" className="text-sm text-danger">
-          {errorMessage}
-        </Text>
-      )}
-    </AriaCalendar>;
+}: CalendarProps<T>) => (
+  <AriaCalendar
+    {...props}
+    className={composeRenderProps(className, (className) =>
+      calendar({ className }),
+    )}
+  >
+    <CalendarHeader />
+    <CalendarBody />
+    {description && (
+      <p className="text-sm text-muted-foreground">{description}</p>
+    )}
+    {errorMessage && (
+      <Text slot="errorMessage" className="text-sm text-danger">
+        {errorMessage}
+      </Text>
+    )}
+  </AriaCalendar>
+);
 
-export interface RangeCalendarProps<T extends DateValue>
-  extends Omit<AriaRangeCalendarProps<T>, "children"> {
+export interface RangeCalendarProps<T extends DateValue> extends Omit<
+  AriaRangeCalendarProps<T>,
+  "children"
+> {
   description?: ReactNode;
   errorMessage?: ReactNode;
 }
@@ -128,32 +157,36 @@ export const RangeCalendar = <T extends DateValue>({
   description,
   errorMessage,
   ...props
-}: RangeCalendarProps<T>) => <AriaRangeCalendar
-      {...props}
-      className={composeRenderProps(className, (className) => calendar({ className }))}
-    >
-      <CalendarHeader />
-      <CalendarGrid className="border-separate border-spacing-y-1">
-        <CalendarGridHeader>
-          {(day) => (
-            <CalendarHeaderCell className="size-10 text-xs font-medium text-muted-foreground">
-              {day}
-            </CalendarHeaderCell>
-          )}
-        </CalendarGridHeader>
-        <CalendarGridBody>
-          {(date) => <RangeCalendarCell date={date} />}
-        </CalendarGridBody>
-      </CalendarGrid>
-      {description && (
-        <p className="text-sm text-muted-foreground">{description}</p>
-      )}
-      {errorMessage && (
-        <Text slot="errorMessage" className="text-sm text-danger">
-          {errorMessage}
-        </Text>
-      )}
-    </AriaRangeCalendar>;
+}: RangeCalendarProps<T>) => (
+  <AriaRangeCalendar
+    {...props}
+    className={composeRenderProps(className, (className) =>
+      calendar({ className }),
+    )}
+  >
+    <CalendarHeader />
+    <CalendarGrid className="border-separate border-spacing-y-1">
+      <CalendarGridHeader>
+        {(day) => (
+          <CalendarHeaderCell className="size-10 text-xs font-medium text-muted-foreground">
+            {day}
+          </CalendarHeaderCell>
+        )}
+      </CalendarGridHeader>
+      <CalendarGridBody>
+        {(date) => <RangeCalendarCell date={date} />}
+      </CalendarGridBody>
+    </CalendarGrid>
+    {description && (
+      <p className="text-sm text-muted-foreground">{description}</p>
+    )}
+    {errorMessage && (
+      <Text slot="errorMessage" className="text-sm text-danger">
+        {errorMessage}
+      </Text>
+    )}
+  </AriaRangeCalendar>
+);
 
 const rangeCell = tv({
   base: "group flex size-10 items-center justify-center outline-0",
@@ -162,7 +195,8 @@ const rangeCell = tv({
     band: {
       none: "",
       middle: "bg-primary/15",
-      start: "bg-[linear-gradient(to_right,transparent_50%,color-mix(in_oklab,var(--primary)_15%,transparent)_50%)]",
+      start:
+        "bg-[linear-gradient(to_right,transparent_50%,color-mix(in_oklab,var(--primary)_15%,transparent)_50%)]",
       end: "bg-[linear-gradient(to_left,transparent_50%,color-mix(in_oklab,var(--primary)_15%,transparent)_50%)]",
     },
   },
@@ -182,40 +216,50 @@ const rangeDay = tv({
   },
   compoundVariants: [
     { isEdge: true, isToday: true, className: "text-primary-foreground" },
-    { isEdge: true, isUnavailable: true, className: "bg-danger text-danger-foreground" },
+    {
+      isEdge: true,
+      isUnavailable: true,
+      className: "bg-danger text-danger-foreground",
+    },
   ],
 });
 
-const RangeCalendarCell = ({ className, ...props }: CalendarCellProps) => <AriaCalendarCell
-      {...props}
-      className={composeRenderProps(className, (className, renderProps) => {
-        const { isSelected, isSelectionStart, isSelectionEnd } = renderProps;
-        const band = !isSelected
+const RangeCalendarCell = ({ className, ...props }: CalendarCellProps) => (
+  <AriaCalendarCell
+    {...props}
+    className={composeRenderProps(className, (className, renderProps) => {
+      const { isSelected, isSelectionStart, isSelectionEnd } = renderProps;
+      const band = !isSelected
+        ? "none"
+        : isSelectionStart && isSelectionEnd
           ? "none"
-          : isSelectionStart && isSelectionEnd
-            ? "none"
-            : isSelectionStart
-              ? "start"
-              : isSelectionEnd
-                ? "end"
-                : "middle";
-        return rangeCell({ band, isOutsideMonth: renderProps.isOutsideMonth, className });
-      })}
-    >
-      {(renderProps) => (
-        <span
-          className={rangeDay({
-            isHovered: renderProps.isHovered && !renderProps.isSelected,
-            isPressed: renderProps.isPressed && !renderProps.isSelected,
-            isEdge: renderProps.isSelectionStart || renderProps.isSelectionEnd,
-            isDisabled: renderProps.isDisabled,
-            isUnavailable: renderProps.isUnavailable,
-            isToday: renderProps.isToday,
-          })}
-        >
-          {renderProps.formattedDate}
-        </span>
-      )}
-    </AriaCalendarCell>;
+          : isSelectionStart
+            ? "start"
+            : isSelectionEnd
+              ? "end"
+              : "middle";
+      return rangeCell({
+        band,
+        isOutsideMonth: renderProps.isOutsideMonth,
+        className,
+      });
+    })}
+  >
+    {(renderProps) => (
+      <span
+        className={rangeDay({
+          isHovered: renderProps.isHovered && !renderProps.isSelected,
+          isPressed: renderProps.isPressed && !renderProps.isSelected,
+          isEdge: renderProps.isSelectionStart || renderProps.isSelectionEnd,
+          isDisabled: renderProps.isDisabled,
+          isUnavailable: renderProps.isUnavailable,
+          isToday: renderProps.isToday,
+        })}
+      >
+        {renderProps.formattedDate}
+      </span>
+    )}
+  </AriaCalendarCell>
+);
 
 export { CalendarBody, CalendarHeader, RangeCalendarCell };

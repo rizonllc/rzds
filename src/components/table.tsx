@@ -109,19 +109,22 @@ export const Column = ({
       column({ ...renderProps, className }),
     )}
   >
-    {composeRenderProps(children, (children, { allowsSorting, sortDirection }) => (
-      <span className="flex items-center gap-1.5">
-        {children}
-        {allowsSorting && (
-          <ArrowUp
-            aria-hidden
-            className={`size-3.5 transition-transform ${
-              sortDirection === "descending" ? "rotate-180" : ""
-            } ${sortDirection ? "opacity-100" : "opacity-0"}`}
-          />
-        )}
-      </span>
-    ))}
+    {composeRenderProps(
+      children,
+      (children, { allowsSorting, sortDirection }) => (
+        <span className="flex items-center gap-1.5">
+          {children}
+          {allowsSorting && (
+            <ArrowUp
+              aria-hidden
+              className={`size-3.5 transition-transform ${
+                sortDirection === "descending" ? "rotate-180" : ""
+              } ${sortDirection ? "opacity-100" : "opacity-0"}`}
+            />
+          )}
+        </span>
+      ),
+    )}
   </AriaColumn>
 );
 

@@ -16,11 +16,18 @@ const slider = tv({
   variants: { isDisabled: { true: "opacity-50" } },
 });
 
-export interface ColorSliderProps extends Omit<AriaColorSliderProps, "children"> {
+export interface ColorSliderProps extends Omit<
+  AriaColorSliderProps,
+  "children"
+> {
   label?: string;
 }
 
-export const ColorSlider = ({ label, className, ...props }: ColorSliderProps) => (
+export const ColorSlider = ({
+  label,
+  className,
+  ...props
+}: ColorSliderProps) => (
   <AriaColorSlider
     {...props}
     className={composeRenderProps(className, (className, renderProps) =>
@@ -28,7 +35,11 @@ export const ColorSlider = ({ label, className, ...props }: ColorSliderProps) =>
     )}
   >
     <div className="flex items-baseline justify-between gap-4">
-      {label ? <Label className="text-sm font-medium">{label}</Label> : <span />}
+      {label ? (
+        <Label className="text-sm font-medium">{label}</Label>
+      ) : (
+        <span />
+      )}
       <SliderOutput className="text-sm font-medium tabular-nums text-muted-foreground" />
     </div>
     <SliderTrack

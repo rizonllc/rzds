@@ -23,7 +23,10 @@ const item = tv({
   base: "group flex cursor-default items-center rounded-xl px-2 py-1.5 text-sm outline-offset-0 hover:bg-foreground/8 pressed:bg-foreground/12 selected:bg-primary/10 selected:text-primary disabled:opacity-50",
 });
 
-export const Tree = <T extends object>({ className, ...props }: TreeProps<T>) => (
+export const Tree = <T extends object>({
+  className,
+  ...props
+}: TreeProps<T>) => (
   <AriaTree
     {...props}
     className={composeRenderProps(className, (className, renderProps) =>
@@ -70,7 +73,9 @@ export const TreeItem = ({
           ) : (
             <span className="size-5 shrink-0" />
           )}
-          {icon && <span className="shrink-0 text-muted-foreground">{icon}</span>}
+          {icon && (
+            <span className="shrink-0 text-muted-foreground">{icon}</span>
+          )}
           <span className="truncate">{title}</span>
         </div>
       )}

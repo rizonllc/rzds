@@ -20,7 +20,12 @@ export interface ModalProps extends AriaModalOverlayProps {
   modalClassName?: string;
 }
 
-export const Modal = ({ className, modalClassName, children, ...props }: ModalProps) => (
+export const Modal = ({
+  className,
+  modalClassName,
+  children,
+  ...props
+}: ModalProps) => (
   <AriaModalOverlay
     {...props}
     className={composeRenderProps(className, (className) =>

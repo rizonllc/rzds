@@ -39,7 +39,9 @@ export const ColorField = ({
 }: ColorFieldProps) => (
   <AriaColorField
     {...props}
-    className={composeRenderProps(className, (className) => field({ className }))}
+    className={composeRenderProps(className, (className) =>
+      field({ className }),
+    )}
   >
     {({ isInvalid }) => (
       <>
@@ -51,7 +53,9 @@ export const ColorField = ({
         )}
         <Input
           placeholder={placeholder}
-          className={({ isFocusVisible }) => input({ isFocusVisible, isInvalid })}
+          className={({ isFocusVisible }) =>
+            input({ isFocusVisible, isInvalid })
+          }
         />
         {description && (
           <Text slot="description" className="text-sm text-muted-foreground">

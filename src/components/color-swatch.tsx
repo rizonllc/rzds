@@ -13,10 +13,16 @@ const swatch = tv({
 
 export type ColorSwatchProps = AriaColorSwatchProps;
 
-export const ColorSwatch = ({ className, style, ...props }: ColorSwatchProps) => (
+export const ColorSwatch = ({
+  className,
+  style,
+  ...props
+}: ColorSwatchProps) => (
   <AriaColorSwatch
     {...props}
-    className={composeRenderProps(className, (className) => swatch({ className }))}
+    className={composeRenderProps(className, (className) =>
+      swatch({ className }),
+    )}
     style={({ defaultStyle }) => ({
       ...defaultStyle,
       ...(typeof style === "function" ? undefined : style),

@@ -1,6 +1,9 @@
 "use client";
 
-import { Separator as AriaSeparator, type SeparatorProps } from "react-aria-components";
+import {
+  Separator as AriaSeparator,
+  type SeparatorProps,
+} from "react-aria-components";
 import { tv } from "../lib";
 
 const separator = tv({
@@ -14,7 +17,11 @@ const separator = tv({
   defaultVariants: { orientation: "horizontal" },
 });
 
-export const Separator = ({ className, orientation, ...props }: SeparatorProps) => (
+export const Separator = ({
+  className,
+  orientation,
+  ...props
+}: SeparatorProps) => (
   <AriaSeparator
     {...props}
     orientation={orientation}
