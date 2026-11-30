@@ -13,7 +13,7 @@ export const modalOverlay = tv({
 });
 
 export const modal = tv({
-  base: "w-full max-w-md overflow-hidden rounded-3xl bg-background text-left align-middle text-foreground shadow-2xl transition-[opacity,scale] duration-200 ease-out entering:scale-95 entering:opacity-0 exiting:scale-95 exiting:opacity-0 motion-reduce:transition-none",
+  base: "flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-background text-left align-middle text-foreground shadow-2xl transition-[opacity,scale] duration-200 ease-out entering:scale-95 entering:opacity-0 exiting:scale-95 exiting:opacity-0 motion-reduce:transition-none",
 });
 
 export interface ModalProps extends AriaModalOverlayProps {

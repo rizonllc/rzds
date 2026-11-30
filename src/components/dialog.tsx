@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import type { HTMLAttributes } from "react";
 import {
   Dialog as AriaDialog,
@@ -9,9 +10,10 @@ import {
   type DialogProps as AriaDialogProps,
 } from "react-aria-components";
 import { tv } from "../lib";
+import { Button } from "./button";
 
 export const dialog = tv({
-  base: "relative flex flex-col gap-4 p-6 outline-none",
+  base: "relative flex min-h-0 flex-1 flex-col gap-4 p-6 outline-none",
 });
 
 export const Dialog = ({ className, ...props }: AriaDialogProps) => (
@@ -54,6 +56,18 @@ export const DialogDescription = ({
   />
 );
 
+export const DialogBody = ({
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement>) => (
+  <div
+    {...props}
+    className={["min-h-0 flex-1 overflow-y-auto", className]
+      .filter(Boolean)
+      .join(" ")}
+  />
+);
+
 export const DialogFooter = ({
   className,
   ...props
@@ -67,6 +81,26 @@ export const DialogFooter = ({
       .filter(Boolean)
       .join(" ")}
   />
+);
+
+export interface DialogCloseButtonProps {
+  "aria-label": string;
+  className?: string;
+}
+
+export const DialogCloseButton = ({
+  className,
+  ...props
+}: DialogCloseButtonProps) => (
+  <Button
+    {...props}
+    className={["absolute top-3 right-3", className].filter(Boolean).join(" ")}
+    size="icon"
+    slot="close"
+    variant="ghost"
+  >
+    <X aria-hidden className="size-5" />
+  </Button>
 );
 
 export { DialogTrigger };
